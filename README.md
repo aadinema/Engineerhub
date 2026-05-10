@@ -1,16 +1,65 @@
-# React + Vite
+# EngineerHub (Braintree-style Build)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Production-oriented frontend + backend setup:
 
-Currently, two official plugins are available:
+- Frontend: React + Vite + React Router
+- Backend: Node.js + Express + JWT + MongoDB (Mongoose)
+- Ops: Docker, CI workflow, Vercel config, Atlas-ready env setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local Development
 
-## React Compiler
+### 1) Frontend
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Create `.env` from `.env.example`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+VITE_API_BASE_URL=http://localhost:4000/api
+```
+
+### 2) Backend
+
+```bash
+npm install --prefix backend
+npm run dev --prefix backend
+```
+
+Create `backend/.env` from `backend/.env.example` and fill:
+
+```env
+MONGODB_URI=...
+JWT_ACCESS_SECRET=...
+JWT_REFRESH_SECRET=...
+```
+
+## Key API Endpoints
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/refresh`
+- `POST /api/auth/forgot-password`
+- `POST /api/auth/reset-password`
+- `POST /api/contact` (public contact submit)
+- `GET /api/leads` (manager/admin)
+- `PATCH /api/leads/:id/status` (manager/admin)
+- `GET /api/content` (manager/admin)
+- `PUT /api/content` (admin)
+- `GET /api/observability/metrics` (manager/admin)
+
+## Deployment Targets
+
+- Frontend: Vercel (config in `vercel.json`)
+- Backend: Vercel serverless Node target (config in `backend/vercel.json`) or any Node host
+- Database: MongoDB Atlas
+
+## Quality Gates
+
+```bash
+npm run lint
+npm run lint --prefix backend
+npm run build
+```

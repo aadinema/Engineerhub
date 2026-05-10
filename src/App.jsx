@@ -1,10 +1,21 @@
-import React from 'react';
-import Home from './pages/Home/Home';
+import { useEffect, useState } from 'react'
+import { RouterProvider } from 'react-router-dom'
+import Loader from './components/Loader'
+import router from './router'
 
 const App = () => {
-  return <div className="">
-    <Home />
-  </div>;
-};
+  const [isBooting, setIsBooting] = useState(true)
 
-export default App;
+  useEffect(() => {
+    const timeoutId = setTimeout(() => setIsBooting(false), 900)
+    return () => clearTimeout(timeoutId)
+  }, [])
+
+  if (isBooting) {
+    return <Loader fullScreen />
+  }
+
+  return <RouterProvider router={router} />
+}
+
+export default App
